@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Vote Dashboard — SecureVote{% endblock %}
+{% block content %}
+
+<div class="card fade-in">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+    <div>
+      <h1 style="margin-bottom:0.25rem">Welcome, {{ username }}</h1>
+      <p style="margin:0">You are authenticated via <span class="vc-badge">🔒 Visual Cryptography MFA</span></p>
+    </div>
+    {% if reconstruction %}
+    <div style="margin-left:auto;text-align:center">
+      <img src="{{ reconstruction }}" alt="Reconstructed secret"
+           style="height:60px;border:2px solid var(--border);border-radius:var(--radius-sm);padding:4px;background:#fff">
+      <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">Your authenticated secret</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<h2 style="margin-bottom:1rem"><i class="fas fa-vote-yea"></i> Active Elections</h2>
+
+{% if elections %}
+  {% for election in elections %}
+  <div class="card fade-in">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h2 style="margin-bottom:0.25rem">{{ election.name }}</h2>
+        <p style="margin-bottom:0.5rem">{{ election.description }}</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center">
+          {% if election.blockchainId %}
+          <span class="chain-badge">⛓️ Blockchain ID #{{ election.blockchainId }}</span>
+          {% endif %}
+          <span class="badge badge-{% if election.currentPhase == 'COMMIT' %}warning{% elif election.currentPhase == 'REVEAL' %}info{% elif election.currentPhase == 'COMPLETE' %}success{% else %}secondary{% endif %}">
+            Phase: {{ election.currentPhase }}
+          </span>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:flex-start">
+        {% if election.currentPhase == 'COMMIT' %}
+          <a href="{{ url_for('handle_cast_vote', election_id=election.id) }}" class="btn btn-primary">
+            🗳️ Cast Vote
+          </a>
+        {% elif election.currentPhase == 'REVEAL' %}
+          <form method="POST" action="{{ url_for('reveal_vote', election_id=election.id) }}" style="display:inline">
+            <button type="submit" class="btn btn-success">✅ Reveal Vote</button>
+          </form>
+        {% elif election.currentPhase == 'COMPLETE' %}
+          <a href="{{ url_for('results') }}" class="btn btn-secondary">
+            <i class="fas fa-chart-bar"></i> View Results
+          </a>
+        {% else %}
+          <span class="btn btn-secondary" style="cursor:default;opacity:0.6">{{ election.currentPhase }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card text-center" style="color:var(--text-muted);padding:3rem">
+    <div style="font-size:3rem;margin-bottom:1rem;opacity:0.3">🗳️</div>
+    <p>No active elections at the moment. Check back later.</p>
+    <a href="{{ url_for('results') }}" class="btn btn-secondary" style="margin-top:0.5rem">
+      <i class="fas fa-chart-bar"></i> View Past Results
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}

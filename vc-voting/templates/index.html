@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}SecureVote — VC-MFA Blockchain Voting{% endblock %}
+{% block content %}
+<div class="card fade-in">
+  <h1>🔐 SecureVote</h1>
+  <p style="font-size:1.05rem;max-width:640px">A secure e-voting system combining <strong>Visual Cryptography MFA</strong> with <strong>Blockchain</strong> technology. Your identity is verified using visual secret shares — no OTP app, no SMS, just cryptographic security you can see.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <strong>Register</strong>
+      <p>Create account &amp; download your unique Share 2 image</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <strong>Authenticate</strong>
+      <p>Login with password + Share 2 to unlock VC-MFA token</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <strong>Vote</strong>
+      <p>Cast your encrypted vote — recorded immutably on blockchain</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <strong>Verify</strong>
+      <p>Anyone can audit the results on the public ledger</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap">
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+      <i class="fas fa-user-plus"></i> Register to Vote
+    </a>
+    <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">
+      <i class="fas fa-sign-in-alt"></i> Login
+    </a>
+    <a href="{{ url_for('results') }}" class="btn btn-secondary btn-lg">
+      <i class="fas fa-chart-bar"></i> View Results
+    </a>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+  <div class="card fade-in">
+    <h2>🖼️ Visual Cryptography MFA</h2>
+    <p>Your secret is split into two shares at registration. Neither share alone reveals anything. When overlaid, the secret image appears — proving you possess your personal Share 2.</p>
+    <span class="vc-badge">🔒 Share 1 (server) + Share 2 (you) = Identity</span>
+  </div>
+  <div class="card fade-in">
+    <h2>⛓️ Blockchain Integrity</h2>
+    <p>Votes are committed using a hash first, then revealed — preventing double-voting and ensuring no votes can be changed after submission. Results are publicly verifiable.</p>
+    <span class="chain-badge">🔗 Commit → Reveal → Tally</span>
+  </div>
+</div>
+{% endblock %}

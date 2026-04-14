@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Download Your Share — SecureVote{% endblock %}
+{% block content %}
+<div class="card fade-in" style="max-width:560px;margin:0 auto">
+  <h1><i class="fas fa-download"></i> Download Your Share 2</h1>
+  <div class="alert alert-error">
+    <strong>⚠️ Critical:</strong> This is the ONLY time you can download your Share 2.
+    Save it securely — you cannot log in without it and it cannot be regenerated.
+  </div>
+
+  {% if share_data %}
+  <div style="text-align:center;margin:1.5rem 0">
+    <img src="{{ share_data }}" alt="Your Share 2"
+         style="max-width:100%;border:2px dashed var(--accent);border-radius:var(--radius-md);padding:8px;background:#fff">
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem">This looks like random noise — that's correct!</p>
+  </div>
+
+  <a href="{{ share_data }}" download="{{ username }}_share2.png"
+     class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+    <i class="fas fa-download"></i> Download share2.png
+  </a>
+
+  {% if secret_code %}
+  <div class="alert alert-info" style="margin-top:1rem">
+    <strong>Your secret code:</strong> <code style="font-size:1.2rem;font-weight:700">{{ secret_code }}</code>
+    <br><small>When you overlay Share 1 (server) + Share 2 (yours), this code will appear.</small>
+  </div>
+  {% endif %}
+
+  <a href="{{ url_for('login') }}" class="btn btn-secondary"
+     style="width:100%;justify-content:center;margin-top:0.75rem">
+    <i class="fas fa-sign-in-alt"></i> Proceed to Login →
+  </a>
+  {% endif %}
+</div>
+{% endblock %}

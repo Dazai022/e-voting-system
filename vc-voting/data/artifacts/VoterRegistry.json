@@ -1,0 +1,598 @@
+{
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AccessControlBadConfirmation",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "neededRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "AccessControlUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "previousAdminRole",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "newAdminRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "RoleAdminChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleGranted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "VoteCommitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "VoteRevealed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "eligible",
+          "type": "bool"
+        }
+      ],
+      "name": "VoterRegistered",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DEFAULT_ADMIN_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "ELECTION_MANAGER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "REGISTRAR_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address[]",
+          "name": "voters",
+          "type": "address[]"
+        },
+        {
+          "internalType": "bool[]",
+          "name": "eligibilities",
+          "type": "bool[]"
+        }
+      ],
+      "name": "batchRegisterVoters",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getCommittedVoterCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getEligibleVoterCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getRevealedVoterCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRoleAdmin",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "getVoterStatus",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "isEligible",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "hasCommitted",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "hasRevealed",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "commitTimestamp",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "revealTimestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct VoterRegistry.VoterStatus",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "grantRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "hasCommitted",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "hasRevealed",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "hasRole",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "isEligible",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "markVoteCommitted",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        }
+      ],
+      "name": "markVoteRevealed",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "electionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "voter",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "eligible",
+          "type": "bool"
+        }
+      ],
+      "name": "registerVoter",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "callerConfirmation",
+          "type": "address"
+        }
+      ],
+      "name": "renounceRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "revokeRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561000f575f80fd5b5061001a5f33610076565b506100457fedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c30923833610076565b506100707f7378a0511133229f838d56e2f9c6feccdff7b4cf063897a326e203a88bfc5cb933610076565b5061011f565b5f828152602081815260408083206001600160a01b038516845290915281205460ff16610116575f838152602081815260408083206001600160a01b03861684529091529020805460ff191660011790556100ce3390565b6001600160a01b0316826001600160a01b0316847f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a4506001610119565b505f5b92915050565b610e578061012c5f395ff3fe608060405234801561000f575f80fd5b5060043610610127575f3560e01c806391d14854116100a9578063bb4972671161006e578063bb497267146103de578063cd080a67146103f1578063d547741f14610418578063e525a9531461042b578063f68e95531461044a575f80fd5b806391d1485414610286578063942f56bd14610299578063a217fddf14610387578063a226100f1461038e578063a99ef9f5146103a1575f80fd5b806336568abe116100ef57806336568abe146101ea578063592e0e00146101fd5780635fd52ddd1461023557806363e557881461025457806381d5ec4b14610273575f80fd5b806301ffc9a71461012b57806316b5551d1461015357806323bb18a014610192578063248a9ca3146101a75780632f2ff15d146101d7575b5f80fd5b61013e610139366004610c0c565b610471565b60405190151581526020015b60405180910390f35b61013e610161366004610c55565b5f8281526001602090815260408083206001600160a01b038516845290915290205462010000900460ff1692915050565b6101a56101a0366004610cc7565b6104a7565b005b6101c96101b5366004610d3b565b5f9081526020819052604090206001015490565b60405190815260200161014a565b6101a56101e5366004610c55565b610595565b6101a56101f8366004610c55565b6105bf565b61013e61020b366004610c55565b5f9182526001602090815260408084206001600160a01b0393909316845291905290205460ff1690565b6101c9610243366004610d3b565b5f9081526002602052604090205490565b6101c9610262366004610d3b565b5f9081526004602052604090205490565b6101a5610281366004610c55565b6105f7565b61013e610294366004610c55565b610798565b6103406102a7366004610c55565b6040805160a0810182525f80825260208201819052918101829052606081018290526080810191909152505f9182526001602081815260408085206001600160a01b0394909416855292815292829020825160a081018452815460ff8082161515835261010082048116151596830196909652620100009004909416151592840192909252810154606083015260020154608082015290565b60405161014a91905f60a082019050825115158252602083015115156020830152604083015115156040830152606083015160608301526080830151608083015292915050565b6101c95f81565b6101a561039c366004610d61565b6107c0565b61013e6103af366004610c55565b5f9182526001602090815260408084206001600160a01b03939093168452919052902054610100900460ff1690565b6101a56103ec366004610c55565b610918565b6101c97f7378a0511133229f838d56e2f9c6feccdff7b4cf063897a326e203a88bfc5cb981565b6101a5610426366004610c55565b610aa6565b6101c9610439366004610d3b565b5f9081526003602052604090205490565b6101c97fedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c30923881565b5f6001600160e01b03198216637965db0b60e01b14806104a157506301ffc9a760e01b6001600160e01b03198316145b92915050565b7fedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c3092386104d181610aca565b83821461051e5760405162461bcd60e51b8152602060048201526016602482015275082e4e4c2f2e640d8cadccee8d040dad2e6dac2e8c6d60531b60448201526064015b60405180910390fd5b5f5b8481101561058c5761057a8787878481811061053e5761053e610d9a565b90506020020160208101906105539190610dae565b86868581811061056557610565610d9a565b905060200201602081019061039c9190610dc7565b8061058481610df4565b915050610520565b50505050505050565b5f828152602081905260409020600101546105af81610aca565b6105b98383610ad7565b50505050565b6001600160a01b03811633146105e85760405163334bd91960e11b815260040160405180910390fd5b6105f28282610b66565b505050565b7f7378a0511133229f838d56e2f9c6feccdff7b4cf063897a326e203a88bfc5cb961062181610aca565b5f8381526001602090815260408083206001600160a01b0386168452909152902054610100900460ff1661068c5760405162461bcd60e51b8152602060048201526012602482015271159bdd19481b9bdd0818dbdb5b5a5d1d195960721b6044820152606401610515565b5f8381526001602090815260408083206001600160a01b038616845290915290205462010000900460ff16156106fc5760405162461bcd60e51b8152602060048201526015602482015274159bdd1948185b1c9958591e481c995d99585b1959605a1b6044820152606401610515565b5f8381526001602090815260408083206001600160a01b03861684528252808320805462ff0000191662010000178155426002820155868452600490925282208054919261074983610df4565b9190505550826001600160a01b0316847fd5232b050e3221ade5a3653733191681ef3bde39c4530d87c9bb74004f99dadc4260405161078a91815260200190565b60405180910390a350505050565b5f918252602082815260408084206001600160a01b0393909316845291905290205460ff1690565b7fedcc084d3dcd65a1f7f23c65c46722faca6953d28e43150a467cf43e5c3092386107ea81610aca565b6001600160a01b0383166108385760405162461bcd60e51b8152602060048201526015602482015274496e76616c696420766f746572206164647265737360581b6044820152606401610515565b5f8481526001602090815260408083206001600160a01b03871684529091529020805460ff168015610868575082155b15610890575f85815260026020526040812080549161088683610e0c565b91905055506108c3565b805460ff1615801561089f5750825b156108c3575f8581526002602052604081208054916108bd83610df4565b91905055505b805460ff191683151590811782556040519081526001600160a01b0385169086907fafb7b52ccefc81347d3d5e9b6f6a06a2eae7bcd9362f28f261f603d84ee627159060200160405180910390a35050505050565b7f7378a0511133229f838d56e2f9c6feccdff7b4cf063897a326e203a88bfc5cb961094281610aca565b5f8381526001602090815260408083206001600160a01b038616845290915290205460ff166109a85760405162461bcd60e51b8152602060048201526012602482015271566f746572206e6f7420656c696769626c6560701b6044820152606401610515565b5f8381526001602090815260408083206001600160a01b0386168452909152902054610100900460ff1615610a185760405162461bcd60e51b8152602060048201526016602482015275159bdd1948185b1c9958591e4818dbdb5b5a5d1d195960521b6044820152606401610515565b5f8381526001602081815260408084206001600160a01b03871685528252808420805461ff00191661010017815542938101939093558684526003909152822080549192610a6583610df4565b9190505550826001600160a01b0316847fa7d611eafda2b476ada4179a81e9d948f0ef65b537c39379a145c40c3e9907ed4260405161078a91815260200190565b5f82815260208190526040902060010154610ac081610aca565b6105b98383610b66565b610ad48133610bcf565b50565b5f610ae28383610798565b610b5f575f838152602081815260408083206001600160a01b03861684529091529020805460ff19166001179055610b173390565b6001600160a01b0316826001600160a01b0316847f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d60405160405180910390a45060016104a1565b505f6104a1565b5f610b718383610798565b15610b5f575f838152602081815260408083206001600160a01b0386168085529252808320805460ff1916905551339286917ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9190a45060016104a1565b610bd98282610798565b610c085760405163e2517d3f60e01b81526001600160a01b038216600482015260248101839052604401610515565b5050565b5f60208284031215610c1c575f80fd5b81356001600160e01b031981168114610c33575f80fd5b9392505050565b80356001600160a01b0381168114610c50575f80fd5b919050565b5f8060408385031215610c66575f80fd5b82359150610c7660208401610c3a565b90509250929050565b5f8083601f840112610c8f575f80fd5b50813567ffffffffffffffff811115610ca6575f80fd5b6020830191508360208260051b8501011115610cc0575f80fd5b9250929050565b5f805f805f60608688031215610cdb575f80fd5b85359450602086013567ffffffffffffffff80821115610cf9575f80fd5b610d0589838a01610c7f565b90965094506040880135915080821115610d1d575f80fd5b50610d2a88828901610c7f565b969995985093965092949392505050565b5f60208284031215610d4b575f80fd5b5035919050565b80358015158114610c50575f80fd5b5f805f60608486031215610d73575f80fd5b83359250610d8360208501610c3a565b9150610d9160408501610d52565b90509250925092565b634e487b7160e01b5f52603260045260245ffd5b5f60208284031215610dbe575f80fd5b610c3382610c3a565b5f60208284031215610dd7575f80fd5b610c3382610d52565b634e487b7160e01b5f52601160045260245ffd5b5f60018201610e0557610e05610de0565b5060010190565b5f81610e1a57610e1a610de0565b505f19019056fea2646970667358221220ba75e7c63445bf598c2f731cd1c4b8c4c5eefa858baf0f2c808fea2b45a88e7464736f6c63430008140033"
+}

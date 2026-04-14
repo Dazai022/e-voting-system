@@ -1,0 +1,9 @@
+{
+  "deployer": "0xe3f132e89226b5b229eedf1d1497272bf2dd910d",
+  "voter_registry": "0x563bc45d317ec612bd20847521f5dcdca81bf5e5",
+  "voter_registry_tx": "0x079470d1b95fd41b1e8f331fd1c7a8d8926c91401b813b5e18cd1262c2a8eba0",
+  "election_manager": "0xc39c6b3aa062928adb84d62c5ea7fbefb3e2b071",
+  "election_manager_tx": "0x3e2df37a3fe02e30384d4ad417513b620dd57ae908661127c28c08fe1568f2e8",
+  "network_id": "1776146887079",
+  "block_number": 2
+}

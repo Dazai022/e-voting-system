@@ -1,0 +1,184 @@
+{
+  "8b4da1eaaa4aa910": {
+    "id": "8b4da1eaaa4aa910",
+    "name": "council",
+    "description": "coasnhp",
+    "candidates": [
+      {
+        "name": "abc",
+        "description": ""
+      },
+      {
+        "name": "cda",
+        "description": ""
+      }
+    ],
+    "phase": "TALLY",
+    "created_at": "2026-04-13T09:12:59.421608",
+    "total_votes": 1,
+    "votes": {
+      "rishi": 0
+    },
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "ef2594e90523e3b0": {
+    "id": "ef2594e90523e3b0",
+    "name": "council",
+    "description": "sljwdce",
+    "candidates": [
+      {
+        "name": "r",
+        "description": ""
+      },
+      {
+        "name": "t",
+        "description": ""
+      }
+    ],
+    "phase": "TALLY",
+    "created_at": "2026-04-13T11:30:36.301045",
+    "total_votes": 1,
+    "votes": {
+      "rishi": 0
+    },
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "53151d30d61576ed": {
+    "id": "53151d30d61576ed",
+    "name": "Automated Test Election",
+    "description": "E2E test for Ganache Blockchain",
+    "candidates": [
+      {
+        "name": "Alice"
+      },
+      {
+        "name": "Bob"
+      }
+    ],
+    "phase": "REGISTRATION",
+    "created_at": "2026-04-13T11:42:08.964207",
+    "total_votes": 0,
+    "votes": {},
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "ab408c9da39f19e9": {
+    "id": "ab408c9da39f19e9",
+    "name": "Automated Test Election",
+    "description": "E2E test for Ganache Blockchain",
+    "candidates": [
+      {
+        "name": "Alice"
+      },
+      {
+        "name": "Bob"
+      }
+    ],
+    "phase": "COMPLETE",
+    "created_at": "2026-04-13T11:42:49.706576",
+    "total_votes": 1,
+    "votes": {
+      "test_voter_1": 0
+    },
+    "blockchain_id": 4,
+    "tx_hash": "0x7d44324f53e1aa70f367fe8e9d2ca6bd2097d6eb52f7b6d0e5c88b01a03accc8",
+    "on_chain": true,
+    "ballot_box": null,
+    "last_phase_tx": "0x98e1c9fa4c0fafe7215dcb258520a2df794d90c2032497d4b2ee94c9658e1ff7",
+    "pending_reveals": {}
+  },
+  "fc47debabb538d68": {
+    "id": "fc47debabb538d68",
+    "name": "council",
+    "description": ",.KVSJEV",
+    "candidates": [
+      {
+        "name": "TITU",
+        "description": ""
+      },
+      {
+        "name": "TRITEJ",
+        "description": ""
+      }
+    ],
+    "phase": "TALLY",
+    "created_at": "2026-04-14T04:31:49.237908",
+    "total_votes": 1,
+    "votes": {
+      "titu": 1
+    },
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "c4bb13991fd1e32b": {
+    "id": "c4bb13991fd1e32b",
+    "name": "Automated Test Election",
+    "description": "E2E test for Ganache Blockchain",
+    "candidates": [
+      {
+        "name": "Alice"
+      },
+      {
+        "name": "Bob"
+      }
+    ],
+    "phase": "REGISTRATION",
+    "created_at": "2026-04-14T05:57:55.556507",
+    "total_votes": 0,
+    "votes": {},
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "af62c568a7cd0e73": {
+    "id": "af62c568a7cd0e73",
+    "name": "Automated Test Election",
+    "description": "E2E test for Ganache Blockchain",
+    "candidates": [
+      {
+        "name": "Alice"
+      },
+      {
+        "name": "Bob"
+      }
+    ],
+    "phase": "REGISTRATION",
+    "created_at": "2026-04-14T06:03:29.903024",
+    "total_votes": 0,
+    "votes": {},
+    "blockchain_id": null,
+    "tx_hash": null,
+    "on_chain": false
+  },
+  "708e12a4e839beb9": {
+    "id": "708e12a4e839beb9",
+    "name": "Automated Test Election",
+    "description": "E2E test for Ganache Blockchain",
+    "candidates": [
+      {
+        "name": "Alice"
+      },
+      {
+        "name": "Bob"
+      }
+    ],
+    "phase": "COMPLETE",
+    "created_at": "2026-04-14T06:08:32.825837",
+    "total_votes": 1,
+    "votes": {
+      "test_voter_1": 0
+    },
+    "blockchain_id": 8,
+    "tx_hash": "0xd008c636e5f9564b9fd72541abf562101a578262e5fd0dadcfd5dc7627e4776b",
+    "on_chain": true,
+    "ballot_box": null,
+    "last_phase_tx": "0x50e1649bebff84bb3072a746093279c8c6efbb7706e25ca07d584ffe8512d462",
+    "pending_reveals": {}
+  }
+}

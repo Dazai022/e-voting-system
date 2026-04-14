@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login — SecureVote{% endblock %}
+
+{% block content %}
+<div style="max-width: 520px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="fas fa-shield-halved"></i> Admin Login
+            </h4>
+            <p style="margin-top: 0.4rem; font-size: 0.88rem;">Secure access with Visual Cryptography MFA</p>
+        </div>
+
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            <strong>Visual Cryptography MFA Required</strong><br>
+            You need both your admin password AND your Share 2 file to authenticate.
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="username">
+                    <i class="fas fa-user"></i> Admin Username
+                </label>
+                <input type="text"
+                       class="form-control"
+                       id="username"
+                       name="username"
+                       placeholder="Enter admin username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i> Password
+                </label>
+                <input type="password"
+                       class="form-control"
+                       id="password"
+                       name="password"
+                       placeholder="Enter admin password"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="share_file">
+                    <i class="fas fa-image"></i> Share 2 File
+                </label>
+                <input type="file"
+                       class="form-control"
+                       id="share_file"
+                       name="share_file"
+                       accept="image/png"
+                       required>
+                <small class="form-text text-muted">
+                    Upload the Share 2 PNG file you downloaded during admin setup
+                </small>
+            </div>
+
+            <div class="form-group">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="show_reconstruction">
+                    <label class="form-check-label" for="show_reconstruction">
+                        Show reconstructed secret image after login
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                <i class="fas fa-sign-in-alt"></i> Admin Login
+            </button>
+        </form>
+
+        <hr>
+
+        <div class="text-center">
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i>
+                Need your Share 2 file from initial setup<br>
+                <a href="{{ url_for('admin_setup') }}">First-time admin setup →</a>
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Login — SecureVote{% endblock %}
+{% block content %}
+<div class="card fade-in" style="max-width:520px;margin:0 auto">
+  <h1>🔐 VC-MFA Login</h1>
+  <p>Enter your password <strong>and</strong> upload your Share 2 image to authenticate.</p>
+
+  <form method="POST" action="{{ url_for('login') }}" enctype="multipart/form-data" style="margin-top:1.5rem">
+    <div class="form-group">
+      <label for="login-username"><i class="fas fa-user"></i> Username</label>
+      <input type="text" class="form-control" id="login-username" name="username" required placeholder="Your username">
+    </div>
+
+    <div class="form-group">
+      <label for="login-password"><i class="fas fa-lock"></i> Password</label>
+      <input type="password" class="form-control" id="login-password" name="password" required placeholder="Your password">
+    </div>
+
+    <div class="form-group">
+      <label for="login-share"><i class="fas fa-image"></i> Share 2 Image <span style="color:var(--accent)">(required for MFA)</span></label>
+      <input type="file" class="form-control" id="login-share" name="share_file" accept="image/png,image/jpeg" required>
+      <small class="form-text text-muted">
+        Upload the share2.png you downloaded during registration.
+      </small>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+      <i class="fas fa-shield-halved"></i> Authenticate with VC-MFA
+    </button>
+  </form>
+
+  <div style="margin-top:1.5rem;padding:1rem;background:var(--border-light);border-radius:var(--radius-md);border:1px solid var(--border)">
+    <strong style="font-size:0.88rem"><i class="fas fa-circle-question"></i> How it works:</strong>
+    <ol style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);padding-left:1.2rem;line-height:2">
+      <li>Your password is verified</li>
+      <li>Your Share 2 is overlaid with server's Share 1</li>
+      <li>The secret image appears — proving you hold the right share</li>
+      <li>A one-time token is issued to gate your blockchain vote</li>
+    </ol>
+  </div>
+
+  <p style="margin-top:1.25rem;font-size:0.88rem;text-align:center">
+    New voter? <a href="{{ url_for('register') }}">Register here</a>
+  </p>
+</div>
+{% endblock %}
