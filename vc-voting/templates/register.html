@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Register — SecureVote{% endblock %}
+{% block content %}
+<div class="card fade-in" style="max-width:520px;margin:0 auto">
+  <h1><i class="fas fa-user-plus"></i> Create Voter Account</h1>
+  <p>After registering, you'll receive a <strong>Share 2 image</strong> to download. Keep it safe — you'll need it every time you log in.</p>
+
+  <form method="POST" action="{{ url_for('register') }}" style="margin-top:1.5rem">
+    <div class="form-group">
+      <label for="reg-username"><i class="fas fa-user"></i> Username</label>
+      <input type="text" class="form-control" id="reg-username" name="username" required placeholder="e.g. alice">
+    </div>
+
+    <div class="form-group">
+      <label for="reg-email"><i class="fas fa-envelope"></i> Email</label>
+      <input type="email" class="form-control" id="reg-email" name="email" required placeholder="alice@example.com">
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="form-group">
+        <label for="reg-fname"><i class="fas fa-id-card"></i> First name</label>
+        <input type="text" class="form-control" id="reg-fname" name="first_name" placeholder="Alice">
+      </div>
+      <div class="form-group">
+        <label for="reg-lname">Last name</label>
+        <input type="text" class="form-control" id="reg-lname" name="last_name" placeholder="Smith">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="reg-password"><i class="fas fa-lock"></i> Password</label>
+      <input type="password" class="form-control" id="reg-password" name="password" required placeholder="Choose a strong password">
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+      <i class="fas fa-key"></i> Register &amp; Generate My Share
+    </button>
+  </form>
+
+  <p style="margin-top:1.25rem;font-size:0.88rem;text-align:center">
+    Already registered? <a href="{{ url_for('login') }}">Login here</a>
+  </p>
+</div>
+{% endblock %}

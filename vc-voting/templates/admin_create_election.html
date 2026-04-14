@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Create Election — SecureVote{% endblock %}
+
+{% block content %}
+<div class="card fade-in">
+    <div class="card-header">
+        <h4><i class="fas fa-plus-circle"></i> Create New Election</h4>
+        <p style="margin-top:0.3rem;font-size:0.88rem">Set up a new blockchain-backed election with custom phase durations</p>
+    </div>
+
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        <strong>Blockchain Election Setup</strong><br>
+        This will create a new election. If Ganache is running, it will also be registered on-chain.
+    </div>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="election-name">
+                <i class="fas fa-tag"></i> Election Name
+            </label>
+            <input type="text"
+                   class="form-control"
+                   id="election-name"
+                   name="name"
+                   placeholder="e.g., Student Council Election 2024"
+                   required>
+            <small class="form-text text-muted">A descriptive name for the election</small>
+        </div>
+
+        <div class="form-group">
+            <label for="election-description">
+                <i class="fas fa-align-left"></i> Description
+            </label>
+            <textarea class="form-control"
+                      id="election-description"
+                      name="description"
+                      rows="3"
+                      placeholder="Provide details about this election..."
+                      required></textarea>
+            <small class="form-text text-muted">Explain what this election is about</small>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+                <label for="commit_duration">
+                    <i class="fas fa-clock"></i> Commit Phase Duration
+                </label>
+                <select class="form-control" id="commit_duration" name="commit_duration" required>
+                    <option value="300">5 minutes</option>
+                    <option value="600">10 minutes</option>
+                    <option value="1800">30 minutes</option>
+                    <option value="3600">1 hour</option>
+                    <option value="7200">2 hours</option>
+                    <option value="14400">4 hours</option>
+                    <option value="28800">8 hours</option>
+                    <option value="86400" selected>24 hours</option>
+                    <option value="172800">2 days</option>
+                    <option value="604800">1 week</option>
+                </select>
+                <small class="form-text text-muted">How long voters can commit votes</small>
+            </div>
+            <div class="form-group">
+                <label for="reveal_duration">
+                    <i class="fas fa-clock"></i> Reveal Phase Duration
+                </label>
+                <select class="form-control" id="reveal_duration" name="reveal_duration" required>
+                    <option value="300">5 minutes</option>
+                    <option value="600">10 minutes</option>
+                    <option value="1800">30 minutes</option>
+                    <option value="3600">1 hour</option>
+                    <option value="7200">2 hours</option>
+                    <option value="14400">4 hours</option>
+                    <option value="28800">8 hours</option>
+                    <option value="86400" selected>24 hours</option>
+                    <option value="172800">2 days</option>
+                    <option value="604800">1 week</option>
+                </select>
+                <small class="form-text text-muted">How long voters can reveal votes</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <i class="fas fa-users"></i> Candidates
+            </label>
+            <div id="candidates-container">
+                <div class="candidate-row input-group" style="margin-bottom:0.75rem">
+                    <input type="text"
+                           class="form-control"
+                           name="candidates[]"
+                           placeholder="Candidate name"
+                           required>
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-outline-danger remove-candidate" title="Remove">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                </div>
+                <div class="candidate-row input-group" style="margin-bottom:0.75rem">
+                    <input type="text"
+                           class="form-control"
+                           name="candidates[]"
+                           placeholder="Candidate name"
+                           required>
+                    <div class="input-group-append">
+                        <button type="button" class="btn btn-outline-danger remove-candidate" title="Remove">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="add-candidate" style="margin-top:0.5rem">
+                <i class="fas fa-plus"></i> Add Candidate
+            </button>
+            <small class="form-text text-muted" style="display:block;margin-top:0.4rem">Add at least 2 candidates</small>
+        </div>
+
+        <hr>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+            <div>
+                <label><i class="fas fa-calendar"></i> Start Time</label>
+                <div style="padding:0.5rem 0;font-size:0.9rem;color:var(--text)">
+                    ▶️ {{ now.strftime('%Y-%m-%d %H:%M:%S') }}
+                </div>
+                <small class="form-text text-muted">Election starts immediately after creation</small>
+            </div>
+            <div>
+                <label><i class="fas fa-hourglass-half"></i> Estimated End Time</label>
+                <div id="estimated-end" style="padding:0.5rem 0;font-size:0.9rem;color:var(--text)">
+                    🏁 Calculating…
+                </div>
+                <small class="form-text text-muted">Based on phase durations</small>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;justify-content:center">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket"></i> Create Election
+            </button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const candidatesContainer = document.getElementById('candidates-container');
+    const addButton = document.getElementById('add-candidate');
+
+    addButton.addEventListener('click', function() {
+        const row = document.createElement('div');
+        row.className = 'candidate-row input-group';
+        row.style.marginBottom = '0.75rem';
+        row.innerHTML = `
+            <input type="text" class="form-control" name="candidates[]" placeholder="Candidate name" required>
+            <div class="input-group-append">
+                <button type="button" class="btn btn-outline-danger remove-candidate" title="Remove">
+                    <i class="fas fa-times"></i> Remove
+                </button>
+            </div>
+        `;
+        candidatesContainer.appendChild(row);
+        updateRemoveButtons();
+    });
+
+    function updateRemoveButtons() {
+        candidatesContainer.querySelectorAll('.remove-candidate').forEach(btn => {
+            btn.onclick = function() {
+                const rows = candidatesContainer.querySelectorAll('.candidate-row');
+                if (rows.length > 2) {
+                    this.closest('.candidate-row').remove();
+                } else {
+                    alert('At least 2 candidates are required');
+                }
+            };
+        });
+    }
+
+    updateRemoveButtons();
+
+    // Estimated end time
+    const commitDur = document.getElementById('commit_duration');
+    const revealDur = document.getElementById('reveal_duration');
+    const estEnd = document.getElementById('estimated-end');
+
+    function updateEnd() {
+        const ms = (parseInt(commitDur.value) + parseInt(revealDur.value)) * 1000;
+        const end = new Date(Date.now() + ms);
+        estEnd.innerHTML = '🏁 ' + end.toLocaleString();
+    }
+
+    commitDur.addEventListener('change', updateEnd);
+    revealDur.addEventListener('change', updateEnd);
+    updateEnd();
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const inputs = candidatesContainer.querySelectorAll('input[name="candidates[]"]');
+        const valid = Array.from(inputs).filter(i => i.value.trim() !== '');
+        if (valid.length < 2) {
+            e.preventDefault();
+            alert('At least 2 candidates are required');
+        }
+    });
+});
+</script>
+{% endblock %}

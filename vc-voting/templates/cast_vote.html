@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Cast Vote — {{ election.name }}{% endblock %}
+{% block content %}
+
+<div class="card fade-in">
+  <h1>🗳️ {{ election.name }}</h1>
+  <p>{{ election.description }}</p>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem">
+    {% if election.blockchainId %}
+    <span class="chain-badge">⛓️ Blockchain ID #{{ election.blockchainId }}</span>
+    {% endif %}
+    <span class="vc-badge">🔒 VC-MFA Verified</span>
+    <span class="badge badge-warning">Phase: {{ election.currentPhase }}</span>
+  </div>
+</div>
+
+{% if vote_status.hasCommitted %}
+<div class="card fade-in">
+  <div class="alert alert-success">
+    ✅ You have already committed your vote for this election.
+    {% if election.currentPhase == 'REVEAL' %}
+      Use the <strong>Reveal Vote</strong> button on your dashboard to complete it.
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<div class="card fade-in">
+  <h2><i class="fas fa-check-to-slot"></i> Select Your Candidate</h2>
+  <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1.5rem">
+    Your vote will be <strong>committed</strong> as an encrypted hash on the blockchain first,
+    then <strong>revealed</strong> during the reveal phase. This prevents vote manipulation.
+  </p>
+
+  <form method="POST" action="{{ url_for('handle_cast_vote', election_id=election.id) }}">
+    {% if election.candidates %}
+      {% for candidate in election.candidates %}
+      <label style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;
+                    border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;margin-bottom:0.75rem;
+                    transition:var(--transition);background:#fff"
+             onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--border-light)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.background='#fff'">
+        <input type="radio" name="choice" value="{{ loop.index0 }}" required
+               style="width:auto;margin:0;accent-color:var(--accent)">
+        <div>
+          <strong style="color:var(--text)">{{ candidate.name }}</strong>
+          {% if candidate.description %}
+            <p style="font-size:0.85rem;color:var(--text-muted);margin:2px 0 0">{{ candidate.description }}</p>
+          {% endif %}
+        </div>
+      </label>
+      {% endfor %}
+    {% else %}
+      <label style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;margin-bottom:0.75rem">
+        <input type="radio" name="choice" value="0" required style="width:auto;margin:0;accent-color:var(--accent)">
+        <strong>Candidate A</strong>
+      </label>
+      <label style="display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;margin-bottom:0.75rem">
+        <input type="radio" name="choice" value="1" required style="width:auto;margin:0;accent-color:var(--accent)">
+        <strong>Candidate B</strong>
+      </label>
+    {% endif %}
+
+    <div class="alert alert-info" style="margin-top:1rem">
+      🔐 Your vote is protected by VC-MFA. A one-time token was issued when you logged in
+      and will be consumed when you submit this vote.
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.5rem">
+      🗳️ Commit Vote to Blockchain
+    </button>
+  </form>
+</div>
+{% endif %}
+
+<a href="{{ url_for('vote_dashboard') }}" class="btn btn-secondary">
+  <i class="fas fa-arrow-left"></i> Back to Dashboard
+</a>
+{% endblock %}

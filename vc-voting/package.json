@@ -1,0 +1,15 @@
+{
+  "name": "vc-voting",
+  "version": "1.0.0",
+  "description": "A secure e-voting system that combines **Visual Cryptography MFA** with **Blockchain** technology. Voters authenticate using visual secret shares before their votes reach the blockchain — ensuring both identity security and vote integrity.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard — SecureVote{% endblock %}
+
+{% block content %}
+<!-- Header Card -->
+<div class="card">
+    <div class="card-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+            <div>
+                <h4 class="mb-0">
+                    <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                </h4>
+                <p style="margin-top:0.3rem;font-size:0.88rem">Welcome back, <strong>{{ session.admin_user }}</strong></p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <a href="{{ url_for('admin_create_election') }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> New Election
+                </a>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blockchain Status Row -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:1.25rem;margin-top:0.5rem">
+        <div class="text-center">
+            <h6 class="text-muted" style="margin-bottom:0.3rem">Network</h6>
+            <div id="network-status" class="fade-in" style="font-weight:600;font-size:0.95rem">
+                <i class="fas fa-circle-notch fa-spin"></i> Checking…
+            </div>
+        </div>
+        <div class="text-center">
+            <h6 class="text-muted" style="margin-bottom:0.3rem">Block Number</h6>
+            <div id="block-number" class="fade-in" style="font-weight:600;font-size:0.95rem">—</div>
+        </div>
+        <div class="text-center">
+            <h6 class="text-muted" style="margin-bottom:0.3rem">Gas Price</h6>
+            <div class="text-success" style="font-weight:600;font-size:0.95rem">20 Gwei</div>
+        </div>
+        <div class="text-center">
+            <h6 class="text-muted" style="margin-bottom:0.3rem">Accounts</h6>
+            <div id="account-count" class="fade-in" style="font-weight:600;font-size:0.95rem">—</div>
+        </div>
+    </div>
+</div>
+
+<!-- Elections Management -->
+<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+        <h2 style="margin:0"><i class="fas fa-vote-yea"></i> Elections Management</h2>
+        <a href="{{ url_for('admin_create_election') }}" class="btn btn-success btn-sm">
+            <i class="fas fa-plus"></i> Create New Election
+        </a>
+    </div>
+
+    {% if elections %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Phase</th>
+                        <th>Status</th>
+                        <th>Votes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for election in elections %}
+                    <tr>
+                        <td>
+                            <code>{{ election.id[:8] }}</code>
+                        </td>
+                        <td>
+                            <strong>{{ election.name }}</strong>
+                            {% if election.blockchainId %}
+                                <br><small class="text-muted">
+                                    ⛓️ Chain ID: {{ election.blockchainId }}
+                                </small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="text-muted">{{ election.description[:60] }}{% if election.description|length > 60 %}…{% endif %}</span>
+                        </td>
+                        <td>
+                            {% if election.currentPhase == 'REGISTRATION' %}
+                                <span class="badge badge-primary">📋 {{ election.currentPhase }}</span>
+                            {% elif election.currentPhase == 'COMMIT' %}
+                                <span class="badge badge-warning">🔒 {{ election.currentPhase }}</span>
+                            {% elif election.currentPhase == 'REVEAL' %}
+                                <span class="badge badge-info">👁️ {{ election.currentPhase }}</span>
+                            {% elif election.currentPhase == 'TALLY' %}
+                                <span class="badge badge-secondary">🔢 {{ election.currentPhase }}</span>
+                            {% else %}
+                                <span class="badge badge-success">✅ {{ election.currentPhase }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if election.isActive %}
+                                <span class="badge badge-success">▶ Active</span>
+                            {% else %}
+                                <span class="badge badge-secondary">⏸ Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="text-center">
+                                <strong class="text-primary">{{ election.totalVotes or 0 }}</strong>
+                                <br><small class="text-muted">Committed</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                {% if election.isActive %}
+                                <form method="POST" action="{{ url_for('admin_advance_phase', eid=election.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-warning"
+                                            onclick="return confirm('Advance election to next phase?')">
+                                        <i class="fas fa-forward"></i> Advance
+                                    </button>
+                                </form>
+                                {% endif %}
+                                <form method="POST" action="{{ url_for('admin_delete_election', eid=election.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Delete this election permanently?')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Per-election results breakdown -->
+                    {% if results.get(election.id) and results[election.id].candidates %}
+                    <tr>
+                        <td colspan="7" style="background:var(--border-light);padding:0.75rem 1.5rem;">
+                            <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;font-size:0.88rem">
+                                <strong style="color:var(--text-muted)">Results:</strong>
+                                {% for c in results[election.id].candidates %}
+                                <span>
+                                    {{ c.name }}:
+                                    <strong class="text-primary">{{ c.votes }}</strong> vote{{ 's' if c.votes != 1 }}
+                                </span>
+                                {% endfor %}
+                                <span class="badge badge-{% if results[election.id].source == 'blockchain' %}success{% else %}secondary{% endif %}">
+                                    {{ results[election.id].source }}
+                                </span>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center" style="padding:3rem 1rem">
+            <div style="font-size:3rem;margin-bottom:1rem;opacity:0.3">🗳️</div>
+            <h5 class="text-muted">No Elections Created</h5>
+            <p class="text-muted" style="margin-bottom:1.5rem">Get started by creating your first election.</p>
+            <a href="{{ url_for('admin_create_election') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> Create Election
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Quick Stats -->
+{% if elections %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:1rem">
+    <div class="card text-center" style="padding:1.5rem">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--primary)">{{ elections|length }}</div>
+        <p class="text-muted mb-0" style="font-size:0.85rem">Total Elections</p>
+    </div>
+    <div class="card text-center" style="padding:1.5rem">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--success)">{{ elections|selectattr('isActive')|list|length }}</div>
+        <p class="text-muted mb-0" style="font-size:0.85rem">Active Elections</p>
+    </div>
+    <div class="card text-center" style="padding:1.5rem">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--warning)">{{ elections|selectattr('currentPhase', 'equalto', 'COMMIT')|list|length }}</div>
+        <p class="text-muted mb-0" style="font-size:0.85rem">In Commit Phase</p>
+    </div>
+    <div class="card text-center" style="padding:1.5rem">
+        <div style="font-size:1.8rem;font-weight:800;color:var(--info)">{{ elections|selectattr('currentPhase', 'equalto', 'REVEAL')|list|length }}</div>
+        <p class="text-muted mb-0" style="font-size:0.85rem">In Reveal Phase</p>
+    </div>
+</div>
+{% endif %}
+
+<script>
+// Load blockchain status
+fetch('/api/blockchain-status')
+    .then(r => r.json())
+    .then(data => {
+        const ns = document.getElementById('network-status');
+        const bn = document.getElementById('block-number');
+        const ac = document.getElementById('account-count');
+
+        if (data.connected) {
+            ns.innerHTML = '<i class="fas fa-check-circle"></i> Connected';
+            ns.style.color = 'var(--success)';
+            bn.textContent = data.block_number;
+            ac.textContent = data.accounts;
+        } else {
+            ns.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Disconnected';
+            ns.style.color = 'var(--danger)';
+            bn.textContent = 'N/A';
+            ac.textContent = 'N/A';
+        }
+    })
+    .catch(() => {
+        const ns = document.getElementById('network-status');
+        ns.innerHTML = '<i class="fas fa-exclamation-circle"></i> Error';
+        ns.style.color = 'var(--danger)';
+    });
+</script>
+{% endblock %}

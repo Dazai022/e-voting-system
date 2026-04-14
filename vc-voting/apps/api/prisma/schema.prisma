@@ -1,0 +1,119 @@
+// schema.prisma — UPDATED for VC-MFA integration
+// Added vcShare2Hash and ethAddress to User model.
+// Run: npx prisma migrate dev --name add_vc_mfa_fields
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  username           String             @unique
+  firstName          String?
+  lastName           String?
+  roles              Role[]             @default([VOTER])
+
+  // VC-MFA integration fields
+  ethAddress         String?            // Ethereum wallet address for on-chain voting
+  vcShare2Hash       String?            // SHA-256 hash of the voter's Share 2 (tamper detection)
+  vcEnrolled         Boolean            @default(false)
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  auditLogs          AuditLog[]
+  voterEligibilities VoterEligibility[]
+
+  @@map("users")
+}
+
+model Election {
+  id                 String             @id @default(cuid())
+  blockchainId       BigInt             @unique
+  name               String
+  description        String
+  startTime          DateTime
+  commitEndTime      DateTime
+  revealEndTime      DateTime
+  tallyEndTime       DateTime
+  currentPhase       ElectionPhase      @default(REGISTRATION)
+  isActive           Boolean            @default(true)
+  totalVotes         Int                @default(0)
+  totalRevealedVotes Int                @default(0)
+  ballotBoxAddress   String?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  auditLogs          AuditLog[]
+  voterEligibilities VoterEligibility[]
+
+  @@map("elections")
+}
+
+model VoterEligibility {
+  id           String   @id @default(cuid())
+  electionId   String
+  userId       String
+  isEligible   Boolean  @default(false)
+  hasCommitted Boolean  @default(false)
+  hasRevealed  Boolean  @default(false)
+
+  // VC-MFA: store which VC token was used for this election's vote
+  vcTokenUsed  String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  election     Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, userId])
+  @@map("voter_eligibilities")
+}
+
+model AuditLog {
+  id          String      @id @default(cuid())
+  electionId  String?
+  userId      String?
+  action      AuditAction
+  details     Json?
+  txHash      String?
+  blockNumber BigInt?
+  createdAt   DateTime    @default(now())
+  election    Election?   @relation(fields: [electionId], references: [id])
+  user        User?       @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+enum Role {
+  VOTER
+  ADMIN
+}
+
+enum ElectionPhase {
+  REGISTRATION
+  COMMIT
+  REVEAL
+  TALLY
+  COMPLETE
+}
+
+enum AuditAction {
+  ELECTION_CREATED
+  ELECTION_UPDATED
+  PHASE_ADVANCED
+  VOTER_REGISTERED
+  VOTER_ELIGIBILITY_UPDATED
+  VOTE_COMMITTED
+  VOTE_REVEALED
+  VOTES_TALLIED
+  USER_LOGIN
+  USER_LOGOUT
+  VC_MFA_ENROLLED       // new
+  VC_MFA_AUTHENTICATED  // new
+  VC_MFA_TOKEN_USED     // new
+}

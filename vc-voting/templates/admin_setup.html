@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Setup — SecureVote{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;margin:0 auto">
+    <div class="card fade-in">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="fas fa-user-shield"></i> Admin Account Setup
+            </h4>
+            <p style="margin-top:0.3rem;font-size:0.88rem">First-time administrator configuration</p>
+        </div>
+
+        {% if already_exists %}
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Admin Account Already Exists</strong><br>
+                {% if existing_admin %}
+                    An admin account with username <strong>{{ existing_admin.username or 'admin' }}</strong> is already registered.<br>
+                    <small class="text-muted">
+                        Registered: {{ existing_admin.created_at or 'Previously' }} |
+                        Status: <span class="badge badge-success">Active</span>
+                    </small><br><br>
+                    Please use the <a href="{{ url_for('admin_login') }}" class="btn btn-primary btn-sm">Admin Login</a> page with your credentials and Share 2 file.
+                {% else %}
+                    An admin account already exists in the system.<br>
+                    Please use the <a href="{{ url_for('admin_login') }}">admin login page</a>.
+                {% endif %}
+                <hr>
+                <div class="text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-question-circle"></i>
+                        <strong>Lost admin access?</strong><br>
+                        If you've lost the admin password or Share 2 file, you can reset the admin account by deleting the <code>data/voters.json</code> file and restarting the server.
+                    </small>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>First-time Admin Setup</strong><br>
+                This will create the main administrator account with Visual Cryptography MFA protection.
+                You will need to download and save your Share 2 file securely.
+            </div>
+
+            {% if share_data %}
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Admin Account Created Successfully!</strong><br>
+                    Your secret code: <code style="font-size:1.1rem">{{ secret_code }}</code><br>
+                    <strong>Important:</strong> Download your Share 2 file below and save it securely.
+                </div>
+
+                <div class="text-center" style="margin-bottom:1.5rem">
+                    <h5>Download Admin Share 2</h5>
+                    <a href="data:image/png;base64,{{ share_data }}"
+                       download="admin_share2.png"
+                       class="btn btn-success btn-lg">
+                        <i class="fas fa-download"></i> Download Share 2
+                    </a>
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ url_for('admin_login') }}" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Go to Admin Login
+                    </a>
+                </div>
+            {% else %}
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="setup-username">
+                            <i class="fas fa-user"></i> Admin Username
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="setup-username"
+                               name="username"
+                               value="admin"
+                               readonly
+                               required>
+                        <small class="form-text text-muted">Default admin username (read-only)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setup-password">
+                            <i class="fas fa-lock"></i> Admin Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="setup-password"
+                               name="password"
+                               placeholder="Enter secure admin password"
+                               required>
+                        <small class="form-text text-muted">Choose a strong password for admin access</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setup-confirm">
+                            <i class="fas fa-lock"></i> Confirm Password
+                        </label>
+                        <input type="password"
+                               class="form-control"
+                               id="setup-confirm"
+                               name="confirm_password"
+                               placeholder="Confirm admin password"
+                               required>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-shield"></i> Create Admin Account
+                        </button>
+                    </div>
+                </form>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const pw = document.getElementById('setup-password');
+    const confirm = document.getElementById('setup-confirm');
+    const form = document.querySelector('form');
+
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (pw && confirm && pw.value !== confirm.value) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return false;
+            }
+            if (pw && pw.value.length < 8) {
+                e.preventDefault();
+                alert('Password must be at least 8 characters long!');
+                return false;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
