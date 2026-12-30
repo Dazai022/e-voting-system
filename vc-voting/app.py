@@ -20,6 +20,8 @@ from datetime import datetime
 
 src_root = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, src_root)
+from dotenv import load_dotenv
+load_dotenv(os.path.join(src_root, ".env"))
 
 from flask import (Flask, render_template, request, redirect,
                    url_for, session, flash, jsonify)
@@ -39,8 +41,9 @@ from src.auth.elections_db import (
 from src.auth.db import get_voter, get_all_voters
 
 app = Flask(__name__)
-# Use a stable secret key so sessions survive server restarts/reloads
-app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'vc-mfa-evoting-dev-secret-key-change-in-prod')
+app.secret_key = os.environ.get('FLASK_SECRET_KEY')
+if not app.secret_key or len(app.secret_key) < 32:
+    raise RuntimeError('Set FLASK_SECRET_KEY to a random value of at least 32 characters.')
 app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024  # 5 MB
 
 bridge = BlockchainBridge()
@@ -50,7 +53,6 @@ _pending_shares: dict = {}
 _user_data: dict = {}  # stores reconstruction images per user
 
 ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "admin123"
 
 
 # ---------------------------------------------------------------------------

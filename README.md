@@ -93,8 +93,11 @@ npm install
 ### 3. Configure environment
 ```bash
 cp .env.example .env
-# Edit .env with your database URL, JWT secret, etc.
+# Set FLASK_SECRET_KEY to a fresh random value before starting Flask.
+# Keep .env, voter records, generated shares, and node_modules out of Git.
 ```
+
+The Flask service refuses to start without a stable `FLASK_SECRET_KEY` of at least 32 characters. `data/voters.json` is created locally on first use and is intentionally excluded from version control. Existing voter records should be backed up securely before changing deployments; do not place them in the repository.
 
 ### 4. Run database migrations
 ```bash
