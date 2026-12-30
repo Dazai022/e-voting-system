@@ -1,0 +1,22 @@
+# Secrets and local voter records
+.env
+.env.*
+!.env.example
+vc-voting/.env
+vc-voting/data/voters.json
+vc-voting/data/elections.json
+vc-voting/data/shares/
+
+# Dependencies and generated environments
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Local build and runtime output
+vc-voting/artifacts/
+vc-voting/cache/
+vc-voting/contracts/artifacts/
+vc-voting/contracts/cache/
